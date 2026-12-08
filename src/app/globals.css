@@ -1,0 +1,437 @@
+@import "tailwindcss";
+
+/* Light Mode ONLY — dark: utilities are class-based and .dark is never applied */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================================
+   بوابة القرآن — نظام التصميم الفاتح العصري (Luminous Islamic Design System)
+   ألوان فاتحة مشرقة: عاجي لؤلؤي + أخضر زمردي نضر + نعناعي هادئ + ذهبي شمسي
+   ========================================================================== */
+
+:root {
+  /* Light Mode (Default) — Sunlit Pearl Ivory, Fresh Jade Emerald & Champagne Gold */
+  --bg-canvas: #fcfaf4;
+  --bg-surface: #ffffff;
+  --bg-surface-soft: #f3f0e6;
+  --bg-surface-elevated: #fffefa;
+  --bg-emerald-subtle: #e4f5ee;
+  --bg-gold-subtle: #fcf2da;
+  --bg-teal-subtle: #e6f4f6;
+
+  --text-primary: #102a22;
+  --text-secondary: #38554c;
+  --text-muted: #5f7870;
+  --text-on-brand: #ffffff;
+
+  --brand-emerald: #0d7358;
+  --brand-emerald-deep: #095440;
+  --brand-emerald-hover: #0a6049;
+  --brand-emerald-soft: #189875;
+
+  --accent-gold: #cfa049;
+  --accent-gold-strong: #986d1f;
+  --accent-gold-light: #f1dfb5;
+
+  --border-subtle: rgba(13, 115, 88, 0.1);
+  --border-strong: rgba(13, 115, 88, 0.2);
+  --border-gold: rgba(207, 160, 73, 0.36);
+
+  --header-glass: rgba(252, 250, 244, 0.84);
+  --player-glass: rgba(255, 254, 250, 0.94);
+
+  --shadow-card: 0 10px 30px -14px rgba(13, 115, 88, 0.1), 0 2px 8px -2px rgba(207, 160, 73, 0.08);
+  --shadow-card-hover: 0 22px 46px -14px rgba(13, 115, 88, 0.16), 0 8px 20px -8px rgba(207, 160, 73, 0.22);
+  --shadow-float: 0 18px 44px -12px rgba(13, 115, 88, 0.18);
+
+  --mushaf-paper: #fffdf6;
+  --mushaf-frame: #0d7358;
+  --mushaf-gold: #c99c45;
+
+  --color-success: #0d7c58;
+  --color-danger: #c04444;
+  color-scheme: light;
+}
+
+/* (Dark mode removed — Light Mode only, per design requirement) */
+
+@theme inline {
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-surface-soft: var(--bg-surface-soft);
+  --color-surface-elevated: var(--bg-surface-elevated);
+  --color-emerald-subtle: var(--bg-emerald-subtle);
+  --color-gold-subtle: var(--bg-gold-subtle);
+  --color-teal-subtle: var(--bg-teal-subtle);
+
+  --color-ink: var(--text-primary);
+  --color-ink-secondary: var(--text-secondary);
+  --color-ink-muted: var(--text-muted);
+
+  --color-emerald-brand: var(--brand-emerald);
+  --color-emerald-deep: var(--brand-emerald-deep);
+  --color-emerald-hover: var(--brand-emerald-hover);
+  --color-emerald-soft: var(--brand-emerald-soft);
+  --color-gold: var(--accent-gold);
+  --color-gold-strong: var(--accent-gold-strong);
+  --color-gold-light: var(--accent-gold-light);
+
+  --color-line: var(--border-subtle);
+  --color-line-strong: var(--border-strong);
+  --color-line-gold: var(--border-gold);
+
+  --font-sans: var(--font-ibm-arabic), "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+  --font-quran: var(--font-amiri-quran), "Amiri Quran", "Scheherazade New", Georgia, serif;
+  --font-display: var(--font-amiri), "Amiri", Georgia, serif;
+
+  --radius-card: 1.5rem;
+  --radius-hero: 2rem;
+  --radius-pill: 9999px;
+
+  --breakpoint-xs: 22.5rem;   /* 360px */
+  --breakpoint-sm: 40rem;     /* 640px */
+  --breakpoint-md: 48rem;     /* 768px */
+  --breakpoint-lg: 64rem;     /* 1024px */
+  --breakpoint-xl: 80rem;     /* 1280px */
+}
+
+/* Base rules */
+html {
+  scroll-behavior: smooth;
+  text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(ellipse 68% 44% at 86% -4%, rgba(24, 152, 117, 0.09) 0%, transparent 62%),
+    radial-gradient(ellipse 58% 42% at 10% 8%, rgba(207, 160, 73, 0.12) 0%, transparent 58%),
+    radial-gradient(ellipse 50% 40% at 50% 100%, rgba(24, 152, 117, 0.05) 0%, transparent 65%);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  transition: background-color 260ms ease, color 260ms ease;
+}
+
+
+
+/* Delicate Islamic 8-point geometric SVG background tiles */
+.islamic-pattern-bg {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23cfa049' stroke-width='0.85' opacity='0.18'%3E%3Cpath d='M48 8 L58 38 L88 48 L58 58 L48 88 L38 58 L8 48 L38 38 Z'/%3E%3Crect x='26' y='26' width='44' height='44' transform='rotate(45 48 48)'/%3E%3Ccircle cx='48' cy='48' r='10'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 96px 96px;
+}
+
+.islamic-pattern-emerald {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='84' viewBox='0 0 84 84'%3E%3Cg fill='none' stroke='%230d7358' stroke-width='0.75' opacity='0.065'%3E%3Cpath d='M42 4 L51 33 L80 42 L51 51 L42 80 L33 51 L4 42 L33 33 Z'/%3E%3Ccircle cx='42' cy='42' r='9'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 84px 84px;
+}
+
+
+
+/* Radiant light luminous banner surface (for Hero, Prayer Hero & Surah Cartouche) */
+.luminous-islamic-banner {
+  background:
+    radial-gradient(circle at 86% 14%, rgba(24, 152, 117, 0.16) 0%, transparent 46%),
+    radial-gradient(circle at 12% 85%, rgba(207, 160, 73, 0.22) 0%, transparent 48%),
+    linear-gradient(135deg, #ffffff 0%, #f7f4ea 48%, #e9f6f0 100%);
+}
+
+
+
+/* Quranic Typography */
+.font-quran {
+  font-family: var(--font-quran);
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+  text-rendering: optimizeLegibility;
+  word-spacing: 0.08em;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Cards & Surfaces */
+.portal-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 280ms ease,
+    border-color 240ms ease,
+    background-color 240ms ease;
+}
+
+.portal-card-interactive:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card-hover);
+  border-color: var(--border-gold);
+}
+
+.portal-card-interactive:active {
+  transform: translateY(-1px) scale(0.992);
+}
+
+/* Luminous primary CTA button with smooth sheen sweep */
+.btn-emerald-glow {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #0d7358 0%, #159170 55%, #0e7a5d 100%);
+  color: #ffffff;
+  box-shadow: 0 10px 26px -8px rgba(13, 115, 88, 0.48), 0 2px 6px rgba(207, 160, 73, 0.2);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease, filter 240ms ease;
+}
+
+.btn-emerald-glow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(120%) skewX(-18deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.btn-emerald-glow:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px -8px rgba(13, 115, 88, 0.52), 0 4px 12px rgba(207, 160, 73, 0.26);
+  filter: brightness(1.04);
+}
+
+.btn-emerald-glow:hover::after {
+  transform: translateX(-120%) skewX(-18deg);
+}
+
+.btn-emerald-glow:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Glass surfaces */
+.glass-header {
+  background-color: var(--header-glass);
+  backdrop-filter: blur(20px) saturate(155%);
+  -webkit-backdrop-filter: blur(20px) saturate(155%);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.glass-player {
+  background-color: var(--player-glass);
+  backdrop-filter: blur(22px) saturate(155%);
+  -webkit-backdrop-filter: blur(22px) saturate(155%);
+  border-top: 1px solid var(--border-gold);
+  box-shadow: var(--shadow-float);
+}
+
+.glass-ayah-box {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid rgba(207, 160, 73, 0.42);
+  box-shadow: 0 16px 40px -16px rgba(13, 115, 88, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+
+
+/* Accessible focus rings */
+:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 2px;
+}
+
+/* Tabular numerals */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Clean scrollbar hiding */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ==========================================================================
+   Modern Smooth Animations
+   ========================================================================== */
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px);
+  }
+  50% {
+    transform: translateY(-10px) translateX(6px);
+  }
+}
+
+@keyframes floatReverse {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px);
+  }
+  50% {
+    transform: translateY(9px) translateX(-7px);
+  }
+}
+
+@keyframes spinVerySlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes gentlePulse {
+  0%, 100% {
+    opacity: 0.65;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes goldHalo {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(207, 160, 73, 0.34);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(207, 160, 73, 0);
+  }
+}
+
+@keyframes waveBar {
+  0%, 100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes popTap {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade-up-delay-1 {
+  animation: fadeSlideUp 600ms cubic-bezier(0.22, 1, 0.36, 1) 90ms both;
+}
+
+.animate-fade-up-delay-2 {
+  animation: fadeSlideUp 620ms cubic-bezier(0.22, 1, 0.36, 1) 170ms both;
+}
+
+.animate-fade-up-delay-3 {
+  animation: fadeSlideUp 640ms cubic-bezier(0.22, 1, 0.36, 1) 250ms both;
+}
+
+.animate-float-slow {
+  animation: floatSlow 9s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+  animation: floatReverse 11s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spinVerySlow 48s linear infinite;
+}
+
+.animate-gold-halo {
+  animation: goldHalo 2.6s ease-in-out infinite;
+}
+
+.animate-pop-tap {
+  animation: popTap 260ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.animate-wave-bar {
+  transform-origin: bottom;
+  animation: waveBar 900ms ease-in-out infinite;
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--bg-surface-soft) 25%,
+    var(--bg-emerald-subtle) 50%,
+    var(--bg-surface-soft) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+.pulse-dot {
+  animation: gentlePulse 2s ease-in-out infinite;
+}
+
+/* Scroll Reveal transitions */
+.reveal-hidden {
+  opacity: 0;
+  transform: translateY(18px) scale(0.985);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition: opacity 580ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Safe area padding */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Respect prefers-reduced-motion strictly */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal-hidden {
+    opacity: 1;
+    transform: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
