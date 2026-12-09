@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -31,6 +31,36 @@ export function BottomNav() {
   const pathname = usePathname();
   const [moreOpen, setMoreOpen] = useState(false);
   const { user } = useUser();
+
+  useEffect(() => {
+    if (!moreOpen) return;
+
+    const scrollY = window.scrollY;
+    const body = document.body;
+    const previousStyles = {
+      overflow: body.style.overflow,
+      position: body.style.position,
+      top: body.style.top,
+      width: body.style.width,
+    };
+
+    body.style.overflow = "hidden";
+    body.style.position = "fixed";
+    body.style.top = `-${scrollY}px`;
+    body.style.width = "100%";
+
+    return () => {
+      body.style.overflow = previousStyles.overflow;
+      body.style.position = previousStyles.position;
+      body.style.top = previousStyles.top;
+      body.style.width = previousStyles.width;
+      const root = document.documentElement;
+      const previousScrollBehavior = root.style.scrollBehavior;
+      root.style.scrollBehavior = "auto";
+      window.scrollTo(0, scrollY);
+      root.style.scrollBehavior = previousScrollBehavior;
+    };
+  }, [moreOpen]);
 
   const isActive = (href: string) => {
     if (href === "/") return pathname === "/";
@@ -112,7 +142,7 @@ export function BottomNav() {
             if (e.target === e.currentTarget) setMoreOpen(false);
           }}
         >
-          <div className="animate-fade-up pb-safe w-full max-w-lg rounded-t-[2rem] border-t border-line-gold bg-surface px-5 pb-6 pt-3 shadow-2xl">
+          <div className="animate-fade-up pb-safe max-h-[85dvh] w-full max-w-lg overflow-y-auto overscroll-contain rounded-t-[2rem] border-t border-line-gold bg-surface px-5 pb-6 pt-3 shadow-2xl">
             <div className="mx-auto mb-3 h-1.5 w-12 rounded-full bg-line-strong" />
             <div className="mb-4 flex items-center justify-between">
               <div>

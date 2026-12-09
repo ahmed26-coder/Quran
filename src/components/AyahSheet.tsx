@@ -233,9 +233,9 @@ export function AyahSheet({
   };
 
   const sheetBody = (
-    <div className="flex h-full flex-col bg-surface">
+    <div className="flex h-full min-h-0 flex-col bg-surface">
       {/* Header */}
-      <div className="flex items-center justify-between border-b border-line bg-gradient-to-l from-emerald-subtle/55 via-surface to-gold-subtle/40 px-5 py-4">
+      <div className="flex shrink-0 items-center justify-between border-b border-line bg-gradient-to-l from-emerald-subtle/55 via-surface to-gold-subtle/40 px-5 py-4">
         <div>
           <span className="inline-flex items-center gap-1.5 text-xs font-bold text-gold-strong">
             <BookOpenText className="h-3.5 w-3.5 text-emerald-brand" />
@@ -256,7 +256,7 @@ export function AyahSheet({
       </div>
 
       {/* Scrollable Body */}
-      <div className="flex-1 overflow-y-auto px-5 py-5 space-y-5">
+      <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-5 space-y-5">
         {/* Selected Ayah highlight box */}
         <div className="rounded-3xl border border-line-gold bg-surface-soft/75 p-4 sm:p-5">
           <p className="font-quran text-2xl leading-[2.25] text-ink text-right">
@@ -634,7 +634,7 @@ export function AyahSheet({
           if (e.target === e.currentTarget) onClose();
         }}
       >
-        <div className="animate-fade-up pb-safe max-h-[88vh] w-full max-w-2xl overflow-hidden rounded-t-[2rem] border-t border-line-gold bg-surface shadow-2xl flex flex-col">
+        <div className="animate-fade-up pb-safe flex h-[88dvh] min-h-0 w-full max-w-2xl flex-col overflow-hidden rounded-t-[2rem] border-t border-line-gold bg-surface shadow-2xl">
           <div className="mx-auto mt-2.5 h-1.5 w-12 shrink-0 rounded-full bg-line-strong" />
           {sheetBody}
         </div>
