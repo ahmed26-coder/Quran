@@ -17,8 +17,6 @@ import { HomeAuthCta } from "@/components/HomeAuthCta";
 import { IslamicDivider } from "@/components/Ornaments";
 import { ScrollReveal } from "@/components/Motion";
 
-export const dynamic = "force-dynamic";
-
 export default async function HomePage() {
   const now = new Date();
   const dailyAyah = getDailyAyah(now);
@@ -38,11 +36,12 @@ export default async function HomePage() {
       }
     }
 
-    // Get all reciters and pick 8 random ones for the home page
+    // Rotate the featured selection by day so build output stays deterministic.
     const recList = await getAllLiveReciters();
-    // Shuffle and pick 8 random reciters
-    const shuffled = [...recList].sort(() => Math.random() - 0.5);
-    featuredReciters = shuffled.slice(0, 8);
+    const rotation = recList.length > 0
+      ? Math.floor(now.getTime() / 86_400_000) % recList.length
+      : 0;
+    featuredReciters = [...recList.slice(rotation), ...recList.slice(0, rotation)].slice(0, 8);
 
     const { items: liveAdhkar } = await fetchLiveAdhkar(fallbackAdhkar, { fast: true });
     const featuredItems = liveAdhkar.filter((d) => d.featuredDaily).slice(0, 6);

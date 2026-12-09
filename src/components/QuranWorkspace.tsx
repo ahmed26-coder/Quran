@@ -270,15 +270,19 @@ export function QuranWorkspace({
     const qPage = Number(searchParams.get("page"));
 
     const id = setTimeout(() => {
-      if (qMode === "mushaf" && viewMode !== "mushaf") {
-        setViewMode("mushaf");
+      if (qMode === "mushaf") {
+        const requestedSurah = surahs.find((surah) => surah.number === qSurah);
+        if (requestedSurah) setActiveSurah(requestedSurah);
+        if (viewMode !== "mushaf") setViewMode("mushaf");
         if (qPage >= 1 && qPage <= 604) setActivePage(qPage);
         return;
       }
 
+      if (qMode === "text" && viewMode !== "text") setViewMode("text");
+
       if (qSurah >= 1 && qSurah <= 114 && qSurah !== activeSurah.number) {
         loadSurah(qSurah, qAyah > 0 ? qAyah : undefined, qMode !== "mushaf");
-      } else if (qAyah > 0 && viewMode === "text") {
+      } else if (qAyah > 0 && (qMode === "text" || viewMode === "text")) {
         document
           .getElementById(`ayah-${qAyah}`)
           ?.scrollIntoView({ behavior: "smooth", block: "center" });

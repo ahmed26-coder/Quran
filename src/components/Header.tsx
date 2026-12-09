@@ -176,11 +176,11 @@ export function Header() {
               type="button"
               onClick={() => setSearchOpen(true)}
               aria-label="بحث فوري في القرآن"
-              className="inline-flex h-11 min-w-[250px] items-center justify-center gap-2 rounded-full border border-line bg-surface/80 px-3 text-sm text-ink-secondary transition-colors hover:border-line-gold hover:text-ink lg:px-4"
+              className="inline-flex h-11 w-11 min-w-11 shrink-0 items-center justify-center gap-2 rounded-full border border-line bg-surface/80 px-0 text-sm text-ink-secondary transition-colors hover:border-line-gold hover:text-ink xl:w-[250px] xl:min-w-[250px] xl:px-4"
               suppressHydrationWarning
             >
               <Search className="h-4 w-4 shrink-0" />
-              <span className="hidden lg:inline whitespace-nowrap text-xs text-ink-muted">
+              <span className="hidden xl:inline whitespace-nowrap text-xs text-ink-muted">
                 ابحث عن سورة أو آية...
               </span>
             </button>

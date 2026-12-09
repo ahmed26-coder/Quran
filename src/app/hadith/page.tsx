@@ -3,8 +3,6 @@ import type { Metadata } from "next";
 import { loadLocalHadithRows } from "@/lib/hadith-api";
 import { HadithDirectory } from "@/components/HadithDirectory";
 
-export const dynamic = "force-dynamic";
-
 export const metadata: Metadata = {
   title: "المكتبة الحديثية — الكتب والفصول والأحاديث النبوية",
   description:

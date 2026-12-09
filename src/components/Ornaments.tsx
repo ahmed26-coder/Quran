@@ -1,4 +1,6 @@
 import React from "react";
+import Image from "next/image";
+import logoImage from "@/public/logo.jpg";
 import { toArabicDigits } from "@/lib/arabic";
 
 /**
@@ -6,61 +8,15 @@ import { toArabicDigits } from "@/lib/arabic";
  */
 export function PortalLogo({ className = "h-10 w-10" }: { className?: string }) {
   return (
-    <svg
-      viewBox="0 0 48 48"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
+    <Image
+      src={logoImage}
+      alt=""
       className={className}
+      width={48}
+      height={48}
       aria-hidden="true"
-    >
-      <rect width="48" height="48" rx="15" fill="url(#qpLogoGrad)" />
-      <rect
-        x="1.25"
-        y="1.25"
-        width="45.5"
-        height="45.5"
-        rx="13.75"
-        stroke="#F1DFB5"
-        strokeOpacity="0.6"
-        strokeWidth="1.2"
-      />
-      {/* Rotated geometric 8-point star (Rub el Hizb) */}
-      <rect
-        x="12.5"
-        y="12.5"
-        width="23"
-        height="23"
-        rx="3"
-        stroke="#F5E3B8"
-        strokeWidth="1.5"
-        opacity="0.95"
-      />
-      <rect
-        x="12.5"
-        y="12.5"
-        width="23"
-        height="23"
-        rx="3"
-        transform="rotate(45 24 24)"
-        stroke="#F5E3B8"
-        strokeWidth="1.5"
-        opacity="0.95"
-      />
-      {/* Open Mushaf subtle emblem in center */}
-      <path
-        d="M17.2 21.5C19.3 20.4 21.9 20.8 24 22.4C26.1 20.8 28.7 20.4 30.8 21.5V28.5C28.7 27.4 26.1 27.8 24 29.2C21.9 27.8 19.3 27.4 17.2 28.5V21.5Z"
-        fill="#FFFFFF"
-        fillOpacity="0.97"
-      />
-      <path d="M24 22.4V29.2" stroke="#0D7358" strokeWidth="1.35" />
-      <circle cx="24" cy="17.2" r="1.5" fill="#F5E3B8" />
-      <defs>
-        <linearGradient id="qpLogoGrad" x1="2" y1="2" x2="46" y2="46" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#169270" />
-          <stop offset="1" stopColor="#0A5C46" />
-        </linearGradient>
-      </defs>
-    </svg>
+      unoptimized
+    />
   );
 }
 

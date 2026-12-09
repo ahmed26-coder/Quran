@@ -9,8 +9,6 @@ import { cleanReciterName } from "@/lib/arabic";
 import { QuranWorkspace } from "@/components/QuranWorkspace";
 import { AyahListSkeleton } from "@/components/Skeletons";
 
-export const dynamic = "force-dynamic";
-
 export const metadata: Metadata = {
   title: "القرآن الكريم — قراءة ومصحف وجميع التفاسير",
   description:
@@ -18,27 +16,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/quran" },
 };
 
-export default async function QuranPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ surah?: string; ayah?: string; mode?: string; page?: string }>;
-}) {
-  const sp = await searchParams;
-  const parsedSurah = Number(sp.surah);
-  const surahNumber =
-    Number.isInteger(parsedSurah) && parsedSurah >= 1 && parsedSurah <= 114
-      ? parsedSurah
-      : 1;
-  const parsedAyah = Number(sp.ayah);
-  const initialAyahHighlight =
-    Number.isInteger(parsedAyah) && parsedAyah >= 1 ? parsedAyah : undefined;
-  const initialMode = sp.mode === "text" ? "text" : "mushaf";
-  const parsedPage = Number(sp.page);
-  const initialPage =
-    Number.isInteger(parsedPage) && parsedPage >= 1 && parsedPage <= 604
-      ? parsedPage
-      : undefined;
-
+export default async function QuranPage() {
   let allReciters: typeof reciters.$inferSelect[] = [];
   if (isDbAvailable) {
     try {
@@ -50,7 +28,7 @@ export default async function QuranPage({
 
   const [surahsBundle, surahData, tafsirBundle] = await Promise.all([
     getAllSurahs(),
-    getSurahWithAyahs(surahNumber),
+    getSurahWithAyahs(1),
     fetchAlQuranCloudTafsirEditions(),
   ]);
 
@@ -86,9 +64,7 @@ export default async function QuranPage({
         initialTafsirs={tafsirBundle.tafsirs}
         initialSurah={fallbackSurah}
         initialAyahs={surahData?.ayahs ?? []}
-        initialMode={initialMode}
-        initialPage={initialPage}
-        initialAyahHighlight={initialAyahHighlight}
+        initialMode="mushaf"
       />
     </Suspense>
   );

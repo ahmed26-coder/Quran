@@ -4,8 +4,6 @@ import { QuizEngine } from "@/components/QuizEngine";
 import type { QuizQuestionRow } from "@/db/schema";
 import quizData from "@/public/data/quiz.json";
 
-export const dynamic = "force-dynamic";
-
 export const metadata: Metadata = {
   title: "الاختبارات القرآنية التفاعلية",
   description:

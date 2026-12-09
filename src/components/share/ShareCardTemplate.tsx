@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { PortalLogo } from "@/components/Ornaments";
 import { BookOpen, Quote, Sparkles } from "lucide-react";
 import { stripLeadingBasmalah, toArabicDigits } from "@/lib/arabic";
 import { getExplanationMeta, resolveShareSurahName, type SharePayload } from "./types";
@@ -791,42 +792,7 @@ export const ShareCardTemplate = React.forwardRef<HTMLDivElement, ShareCardTempl
                   }}
                 >
                   <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-                    {/* Brand Emblem matching PortalLogo */}
-                    <svg viewBox="0 0 48 48" fill="none" style={{ width: "42px", height: "42px", flexShrink: 0 }}>
-                      <defs>
-                        <linearGradient id="shareLogoGrad" x1="2" y1="2" x2="46" y2="46" gradientUnits="userSpaceOnUse">
-                          <stop stopColor="#169270" />
-                          <stop offset="1" stopColor="#0A5C46" />
-                        </linearGradient>
-                      </defs>
-                      <rect width="48" height="48" rx="14" fill="url(#shareLogoGrad)" />
-                      <rect
-                        x="1.25"
-                        y="1.25"
-                        width="45.5"
-                        height="45.5"
-                        rx="12.75"
-                        stroke="#F1DFB5"
-                        strokeOpacity="0.65"
-                        strokeWidth="1.2"
-                      />
-                      <rect x="12.5" y="12.5" width="23" height="23" rx="3" stroke="#F5E3B8" strokeWidth="1.5" />
-                      <rect
-                        x="12.5"
-                        y="12.5"
-                        width="23"
-                        height="23"
-                        rx="3"
-                        transform="rotate(45 24 24)"
-                        stroke="#F5E3B8"
-                        strokeWidth="1.5"
-                      />
-                      <path
-                        d="M17.2 21.5C19.3 20.4 21.9 20.8 24 22.4C26.1 20.8 28.7 20.4 30.8 21.5V28.5C28.7 27.4 26.1 27.8 24 29.2C21.9 27.8 19.3 27.4 17.2 28.5V21.5Z"
-                        fill="#FFFFFF"
-                      />
-                      <path d="M24 22.4V29.2" stroke="#0D7358" strokeWidth="1.35" />
-                    </svg>
+                    <PortalLogo className="h-[42px] w-[42px] shrink-0" />
 
                     <div>
                       <div style={{ fontSize: "15px", fontWeight: 700, color: "#095440" }}>

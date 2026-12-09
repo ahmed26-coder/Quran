@@ -7,8 +7,6 @@ import { getAllLiveReciters } from "@/lib/reciters-service";
 import { getAllSurahs } from "@/lib/quran-service";
 import { SheikhsDirectory } from "@/components/SheikhsDirectory";
 
-export const dynamic = "force-dynamic";
-
 export const metadata: Metadata = {
   title: "الشيوخ والقرّاء — أكثر من ٢٤٠ قارئاً ببث مباشر",
   description:

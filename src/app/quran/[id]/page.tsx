@@ -11,7 +11,11 @@ import { cleanReciterName, toArabicDigits } from "@/lib/arabic";
 import { QuranWorkspace } from "@/components/QuranWorkspace";
 import { AyahListSkeleton } from "@/components/Skeletons";
 
-export const dynamic = "force-dynamic";
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return SURAHS_SEED.map((surah) => ({ id: String(surah.number) }));
+}
 
 export async function generateMetadata({
   params,

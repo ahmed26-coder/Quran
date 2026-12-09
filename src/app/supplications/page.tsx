@@ -8,8 +8,6 @@ import { fetchLiveAdhkar } from "@/lib/external-apis";
 import { SupplicationsDirectory } from "@/components/SupplicationsDirectory";
 import { CardGridSkeleton } from "@/components/Skeletons";
 
-export const dynamic = "force-dynamic";
-
 export const metadata: Metadata = {
   title: "الأدعية والأذكار اليومية الصحيحة",
   description:
